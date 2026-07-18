@@ -1,0 +1,24 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Local configuration
+.env
+
+# Benchmark execution results (traces and leaderboards generated during active runs)
+results/
+last_run.json
+!demo/last_run.json
+
+# IDE config files
+.vscode/
+.idea/
+.DS_Store

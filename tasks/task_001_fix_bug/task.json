@@ -1,0 +1,16 @@
+{
+  "task_id": "task_001_fix_bug",
+  "task_type": "bug_fix",
+  "title": "Fix Off-By-One Error in Calculator History",
+  "description": "The calculator module has a bug in its `history` feature. When calling `get_last_n_results(n)`, it returns the wrong number of results due to an off-by-one error in the slice. Additionally, the `divide` function does not handle division by zero, causing an unhandled ZeroDivisionError. Fix both bugs so all tests pass.",
+  "entry_file": "calculator.py",
+  "relevant_files": ["calculator.py", "history.py"],
+  "max_steps": 15,
+  "timeout_seconds": 120,
+  "difficulty": "easy",
+  "success_criteria": "All pytest tests in verifier/test_verifier.py must pass with exit code 0.",
+  "hints": [
+    "Look at the slice indexing in history.py get_last_n_results()",
+    "The divide function needs a guard against zero denominators"
+  ]
+}

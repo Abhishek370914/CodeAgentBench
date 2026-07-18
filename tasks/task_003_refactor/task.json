@@ -1,0 +1,18 @@
+{
+  "task_id": "task_003_refactor",
+  "task_type": "refactor",
+  "title": "Refactor Monolithic String Utils into Modular Architecture",
+  "description": "The string_utils.py file is a 200+ line monolithic module with multiple design problems:\n\n1. God-class anti-pattern: All string operations live in a single `StringUtils` class with no cohesion.\n2. No interface/protocol: Users cannot inject custom implementations.\n3. Global mutable state: A module-level `_cache` dict is shared across all instances, causing test pollution.\n4. Mixed concerns: validation, transformation, and formatting are all in one class.\n5. Inconsistent error handling: some methods raise exceptions, others return None silently.\n\nRefactor the code into:\n- `string_validator.py`: A `StringValidator` class with is_email(), is_url(), is_phone(), is_numeric().\n- `string_transformer.py`: A `StringTransformer` class with to_snake_case(), to_camel_case(), truncate(), remove_special_chars().\n- `string_formatter.py`: A `StringFormatter` class with format_phone(), format_currency(), wrap_text(), pluralize().\n- `string_utils.py`: A facade that imports and re-exports all three, maintaining backward compatibility so existing call sites `StringUtils.is_email(x)` still work via delegation.\n\nAll methods must raise `ValueError` (not return None) on invalid inputs. Remove the global cache entirely. Add type hints throughout.",
+  "entry_file": "string_utils.py",
+  "relevant_files": ["string_utils.py"],
+  "max_steps": 35,
+  "timeout_seconds": 240,
+  "difficulty": "hard",
+  "success_criteria": "All pytest tests in verifier/test_verifier.py must pass, including backward-compatibility tests and new module import tests.",
+  "hints": [
+    "Keep StringUtils as a facade class that delegates to the new sub-classes",
+    "Do NOT change method signatures — only internal implementation",
+    "Remove all references to _cache from every file",
+    "Each new module should be independently importable"
+  ]
+}

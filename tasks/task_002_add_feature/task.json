@@ -1,0 +1,17 @@
+{
+  "task_id": "task_002_add_feature",
+  "task_type": "feature_add",
+  "title": "Add Priority and Due-Date Support to To-Do CLI",
+  "description": "The to-do CLI app (todo_app.py + storage.py) currently supports only adding and listing tasks by name. You must add the following features:\n\n1. Each task must support an optional `priority` field ('low', 'medium', 'high'). Default is 'medium'.\n2. Each task must support an optional `due_date` field (ISO format: YYYY-MM-DD). Default is None.\n3. The `list_tasks()` function must accept an optional `sort_by` parameter ('priority' or 'due_date'). When sorting by priority, 'high' comes first. When sorting by due_date, tasks without a date come last.\n4. Add a `complete_task(task_id)` function that marks a task as done and records its completion timestamp.\n5. Add a `get_stats()` function that returns a dict with keys: total, completed, pending, overdue (tasks past their due_date that are not completed).\n\nThe storage module must persist all new fields correctly.",
+  "entry_file": "todo_app.py",
+  "relevant_files": ["todo_app.py", "storage.py"],
+  "max_steps": 25,
+  "timeout_seconds": 180,
+  "difficulty": "medium",
+  "success_criteria": "All pytest tests in verifier/test_verifier.py must pass with exit code 0.",
+  "hints": [
+    "Priority ordering: high=1, medium=2, low=3 for sort key",
+    "Use datetime.date.today() to determine overdue status",
+    "complete_task should set completed=True and completed_at=datetime.utcnow().isoformat()"
+  ]
+}

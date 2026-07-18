@@ -1,0 +1,35 @@
+models:
+  claude:
+    name: "claude-3-5-sonnet-20241022"
+    api_endpoint: "https://api.anthropic.com/v1/messages"
+    provider: "anthropic"
+    max_tokens: 8192
+    temperature: 0.2
+    system_prompt_prefix: "You are an expert software engineer tasked with solving coding problems in a sandboxed repository."
+
+  gpt4:
+    name: "gpt-4o"
+    api_endpoint: "https://api.openai.com/v1/chat/completions"
+    provider: "openai"
+    max_tokens: 8192
+    temperature: 0.2
+    system_prompt_prefix: "You are an expert software engineer tasked with solving coding problems in a sandboxed repository."
+
+  llama:
+    name: "meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo"
+    api_endpoint: "https://api.together.xyz/v1/chat/completions"
+    provider: "together"
+    max_tokens: 8192
+    temperature: 0.2
+    system_prompt_prefix: "You are an expert software engineer tasked with solving coding problems in a sandboxed repository."
+
+docker:
+  base_image: "python-pytest:3.11-slim"
+  memory_limit: "512m"
+  cpu_quota: 100000
+  network_disabled: true
+  working_dir: "/workspace"
+
+logging:
+  trace_dir: "results/traces"
+  level: "INFO"

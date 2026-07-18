@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  benchmark:
+    build: .
+    volumes:
+      - .:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./results:/app/results
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TOGETHER_API_KEY=${TOGETHER_API_KEY}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    env_file:
+      - .env
+    working_dir: /app
+    command: ["python", "main.py", "--help"]
+
+  sandbox-base:
+    image: python:3.11-slim
+    profiles:
+      - sandbox
+    command: ["python", "--version"]
